@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Bible {
+  Book      Int
+  Chapter   Int
+  Verse     Int
+  Scripture String?
+
+  @@id([Book, Chapter, Verse]) // Composite primary key
+}
+
+model Details {
+  Description  String?
+  Abbreviation String
+  Comments     String?
+  Version      Int?
+  Font         String?
+  RightToLeft   Boolean? @default(true) 
+  OT            Boolean? @default(true) 
+  NT            Boolean? @default(true) 
+  Apocrypha     Boolean? @default(true) 
+  Strong        Boolean? @default(true) 
+
+  @@id([Abbreviation]) // Primary key
+}

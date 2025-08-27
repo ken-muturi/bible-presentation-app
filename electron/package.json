@@ -1,0 +1,8 @@
+{
+  "type": "module",
+  "main": "main.js",
+  "files": [
+    "main.js",
+    "preload.js"
+  ]
+}

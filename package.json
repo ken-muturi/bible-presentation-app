@@ -1,0 +1,101 @@
+{
+  "name": "bible-app",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:studio": "prisma studio",
+    "db:reset": "prisma migrate reset --force",
+    "db:init": "ts-node scripts/init-databases.ts",
+    "db:seed": "ts-node scripts/seed-databases.ts",
+    "db:list": "ls -la src/bibles/sqlite/*.mybible 2>/dev/null || echo 'No databases found'",
+    "electron": "wait-on http://localhost:3000 && cross-env NODE_ENV=development npx electron electron/main.js",
+    "electron:dev": "concurrently \"npm run dev\" \"npm run electron\"",
+    "electron:start": "cross-env NODE_ENV=production npx electron electron/main.js",
+    "electron:pack": "npm run build:electron && electron-builder",
+    "electron:dist": "npm run build:electron && electron-builder --publish=never",
+    "build:electron": "cross-env BUILD_ELECTRON=true npm run build",
+    "preelectron:pack": "npm run build:electron",
+    "preelectron:dist": "npm run build:electron"
+  },
+  "dependencies": {
+    "@chakra-ui/react": "^3.24.2",
+    "@emotion/react": "^11.14.0",
+    "@hygull/bibtex": "^1.1.23",
+    "@prisma/client": "^6.13.0",
+    "@tanstack/react-query": "^5.85.5",
+    "@tanstack/react-query-devtools": "^5.85.5",
+    "astrocite": "^0.16.4",
+    "bibtex": "^0.9.0",
+    "bibtex-parse": "^2.1.0",
+    "lucide-react": "^0.541.0",
+    "next": "15.4.6",
+    "next-themes": "^0.4.6",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-icons": "^5.5.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.0.0",
+    "electron": "^37.3.1",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9",
+    "eslint-config-next": "15.4.6",
+    "prisma": "^6.13.0",
+    "typescript": "^5",
+    "wait-on": "^8.0.4"
+  },
+  "main": "electron/main.js",
+  "homepage": "./",
+  "build": {
+    "appId": "com.bible-app.app",
+    "productName": "Bible App",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "electron/**/*",
+      "src/bibles/**/*",
+      "prisma/**/*",
+      "node_modules/**/*",
+      "!node_modules/**/test/**/*",
+      "!node_modules/**/*.md"
+    ],
+    "extraResources": [
+      {
+        "from": "src/bibles/sqlite",
+        "to": "bibles/sqlite",
+        "filter": "*.mybible"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/favicon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "public/favicon.ico"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "public/favicon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
